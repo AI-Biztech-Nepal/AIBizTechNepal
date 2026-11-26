@@ -1,75 +1,69 @@
-import { Bot, Code, Lightbulb, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TerminalWindow, useWindows } from "./TerminalWindow";
 
 const SERVICES = [
   {
-    icon: Bot,
+    id: "ai-integration",
     title: "AI Integration & Automation",
-    desc: "Embed intelligent agents and automated workflows into your existing operations. From document processing to customer support, we deploy AI that works inside your business — not beside it.",
-    tags: ["LLM Agents", "RPA", "Workflow Design"],
-    testId: "service-ai-integration",
+    desc: "Embed intelligent agents and automated workflows into your existing operations. From document processing to customer support, we deploy AI that works inside your business, not beside it.",
+    tags: ["AI assistants", "Automation", "Process design"],
   },
   {
-    icon: Code,
+    id: "custom-software",
     title: "Custom Software & Analytics",
     desc: "Bespoke platforms, data pipelines, and analytics dashboards built around your KPIs. Turn scattered business data into decisions with software engineered for your exact needs.",
-    tags: ["Data Engineering", "Dashboards", "APIs"],
-    testId: "service-custom-software",
+    tags: ["Reports", "Dashboards", "Connected systems"],
   },
   {
-    icon: Lightbulb,
+    id: "consulting",
     title: "Strategic Tech Consulting",
-    desc: "Roadmaps for AI adoption, vendor selection, and digital transformation. We help leadership teams invest in the right technology at the right time — with clear ROI milestones.",
-    tags: ["AI Strategy", "Audits", "Enablement"],
-    testId: "service-consulting",
+    desc: "Roadmaps for AI adoption, vendor selection, and digital transformation. We help leadership teams invest in the right technology at the right time, with clear goals for what it should earn back.",
+    tags: ["AI planning", "Tech review", "Team training"],
   },
 ];
 
 export const Services = () => {
+  const { setWindow } = useWindows();
   return (
-    <section id="services" data-testid="services-section" className="border-b border-slate-800/80 scroll-mt-20">
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">// Core Services</p>
-          <h2 className="mt-4 font-heading text-3xl font-medium tracking-tight text-slate-100 sm:text-4xl">
-            What we build for you
-          </h2>
+    <div data-testid="services-section" className="shell-width section-gap">
+      <TerminalWindow id="services" title="Our services">
+        <div className="px-6 pt-8 sm:px-10">
+          <h2 className="section-title">What we build for you</h2>
         </div>
-
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {SERVICES.map((service, i) => (
-            <article
-              key={service.testId}
-              data-testid={service.testId}
-              style={{ animationDelay: `${i * 120}ms` }}
-              className="animate-fade-up group flex flex-col rounded-sm border border-slate-800/80 bg-slate-950 p-8 transition-colors hover:border-cyan-500/30 hover:bg-slate-900 lg:p-10"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-sm border border-slate-800/80 bg-slate-900 text-cyan-400 transition-colors group-hover:border-cyan-500/50">
-                <service.icon className="h-6 w-6" />
-              </span>
-              <h3 className="mt-6 font-heading text-xl font-medium text-slate-100">{service.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{service.desc}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {service.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-sm border border-slate-800/80 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-slate-500"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <a
-                href="#contact"
-                data-testid={`${service.testId}-cta`}
-                className="mt-8 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-cyan-400 transition-colors hover:text-cyan-300"
+        <Tabs defaultValue={SERVICES[0].id} orientation="vertical" className="mt-8 grid border-t border-ash-600 md:grid-cols-[minmax(0,18rem)_1fr]">
+          <TabsList className="flex h-auto flex-col items-stretch justify-start gap-1 rounded-none border-b border-ash-600 bg-black/25 p-3 md:border-b-0 md:border-r">
+            {SERVICES.map((service) => (
+              <TabsTrigger
+                key={service.id}
+                value={service.id}
+                data-testid={`service-tab-${service.id}`}
+                className="justify-start gap-3 whitespace-normal px-3 py-3 text-left text-[15px] text-dim hover:text-ink data-[state=active]:bg-ash-600 data-[state=active]:text-ink"
               >
-                Discuss This Service
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-crimson-light" />
+                {service.title}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {SERVICES.map((service) => (
+            <TabsContent key={service.id} value={service.id} data-testid={`service-${service.id}`} className="mt-0 px-6 py-8 sm:px-10">
+              <h3 className="font-heading text-2xl font-bold">{service.title}</h3>
+              <p className="mt-3 max-w-[65ch] text-lg text-dim">{service.desc}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {service.tags.map((tag) => (
+                  <li key={tag} className="chip">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <a href="#contact" onClick={() => setWindow("contact")} className="link mt-7">
+                Discuss this service
+                <ArrowUpRight className="h-4 w-4" />
               </a>
-            </article>
+            </TabsContent>
           ))}
-        </div>
-      </div>
-    </section>
+        </Tabs>
+      </TerminalWindow>
+    </div>
   );
 };

@@ -1,140 +1,276 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    margin: 0;
-    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-    background-color: #020617;
-    color: #f1f5f9;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-::selection {
-    background-color: rgba(6, 182, 212, 0.35);
-    color: #f8fafc;
-}
-
-::-webkit-scrollbar {
-    width: 10px;
-}
-::-webkit-scrollbar-track {
-    background: #020617;
-}
-::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #155e75;
-}
-
 @layer base {
     :root {
-        --background: 222 47% 4%;
-        --foreground: 210 40% 96%;
-        --card: 222 47% 4%;
-        --card-foreground: 210 40% 96%;
-        --popover: 222 47% 4%;
-        --popover-foreground: 210 40% 96%;
-        --primary: 187 92% 45%;
-        --primary-foreground: 222 47% 6%;
-        --secondary: 217 33% 12%;
-        --secondary-foreground: 210 40% 96%;
-        --muted: 217 33% 12%;
-        --muted-foreground: 215 20% 65%;
-        --accent: 217 33% 12%;
-        --accent-foreground: 210 40% 96%;
+        --background: 225 6% 15%;
+        --foreground: 48 12% 92%;
+        --card: 225 6% 13%;
+        --card-foreground: 48 12% 92%;
+        --popover: 225 6% 13%;
+        --popover-foreground: 48 12% 92%;
+        --primary: 350 85% 42%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 222 6% 23%;
+        --secondary-foreground: 48 12% 92%;
+        --muted: 222 6% 23%;
+        --muted-foreground: 45 5% 68%;
+        --accent: 222 6% 23%;
+        --accent-foreground: 48 12% 92%;
         --destructive: 0 62.8% 30.6%;
         --destructive-foreground: 0 0% 98%;
-        --border: 217 33% 14%;
-        --input: 217 33% 14%;
-        --ring: 187 92% 45%;
+        --border: 222 6% 26%;
+        --input: 222 6% 26%;
+        --ring: 351 100% 73%;
         --chart-1: 220 70% 50%;
         --chart-2: 160 60% 45%;
         --chart-3: 30 80% 55%;
         --chart-4: 280 65% 60%;
         --chart-5: 340 75% 55%;
         --radius: 0.5rem;
+        color-scheme: dark;
+        scrollbar-color: #4b4e55 #17181a;
     }
-}
 
-@layer base {
     * {
         @apply border-border;
     }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background font-body text-ink antialiased;
+    }
+
+    /* Wallpaper: charcoal ash. Three fixed layers, all generated, no image requests:
+       fine grain, mottled ash drifts, and a faint Himalayan ridge line. */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.34'/%3E%3C/svg%3E"),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.2' d='M0 320V210l110-62 70 34 130-118 62 52 48-30 120 104 96-48 84 40 150-150 74 66 40-22 126 112 108-58 90 42 132-86v234z'/%3E%3C/svg%3E") bottom / 100% 46vh no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .63 0 0 0 0 .66 1.1 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.5'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+        background-color: #c8102e;
+        color: #fff;
+    }
+
+    :focus-visible {
+        outline: 2px solid #ff7385;
+        outline-offset: 2px;
     }
 }
 
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
+@layer components {
+    .shell-width {
+        @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    }
+    .section-gap {
+        @apply pt-20 sm:pt-28;
+    }
+    .section-title {
+        @apply text-balance font-heading text-3xl font-extrabold tracking-tight sm:text-4xl;
     }
 
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
+    .win {
+        @apply relative overflow-hidden rounded-xl bg-ash-800;
+        box-shadow:
+            0 0 0 1px #0b0c0d,
+            inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+            0 18px 40px -12px rgba(0, 0, 0, 0.65);
+    }
+    /* A resting window fills its grid cell, so neighbours always match. Minimized and fullscreen opt out. */
+    .win:not([data-state]) {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+    }
+    .win:not([data-state]) > .win-body {
+        flex: 1;
+    }
+    .win:focus {
+        outline: none;
+    }
+    /* both need to outrank layout utilities like `grid` and `flex` */
+    .win[hidden],
+    .win-body[hidden] {
+        display: none;
+    }
+    .win[data-state="max"] {
+        position: fixed;
+        inset: 0.5rem;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 0 0 100vmax rgba(10, 10, 11, 0.82);
+    }
+    .win[data-state="max"] > .win-body {
+        min-height: 0;
+        flex: 1;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    .win-bar {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.5rem;
+        height: 2.5rem;
+        padding: 0 0.5rem;
+        user-select: none;
+        border-bottom: 1px solid #0b0c0d;
+        background: linear-gradient(#3a3c41, #2d2f33);
+    }
+    /* mirrors the traffic lights' width so the title sits dead centre */
+    .win-bar::after {
+        content: "";
+        width: 5.25rem;
+    }
+
+    .light {
+        @apply flex h-7 w-7 items-center justify-center rounded-full;
+    }
+    .light > span {
+        @apply flex h-[13px] w-[13px] items-center justify-center rounded-full text-black/70;
+        box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.35);
+    }
+    .light svg {
+        width: 9px;
+        height: 9px;
+        stroke-width: 3.5;
+        opacity: 0;
+    }
+    .win-bar:hover .light svg,
+    .light:focus-visible svg {
+        opacity: 1;
+    }
+
+    .chip {
+        @apply rounded-md border border-ash-500 bg-black/20 px-2.5 py-1 text-sm text-dim;
+    }
+    .link {
+        @apply inline-flex items-center gap-1.5 font-medium text-crimson-light underline-offset-4 hover:underline;
+    }
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-crimson px-6 py-3 font-bold text-white transition-[filter] hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded-lg border border-ash-500 px-6 py-3 font-bold transition-colors hover:border-ink hover:bg-ash-700;
+    }
+    .field {
+        @apply mt-2 block w-full rounded-lg border border-ash-500 bg-ash-900 px-4 py-3 text-base font-normal text-ink caret-crimson-light transition-colors placeholder:text-dim focus:border-crimson-light focus:outline-none focus:ring-2 focus:ring-crimson-light/40;
+    }
+    .header-link {
+        @apply rounded-lg px-3.5 py-2 font-medium text-dim underline-offset-8 transition-colors hover:bg-ash-700 hover:text-ink;
+    }
+    .header-link[aria-current] {
+        @apply text-ink underline decoration-crimson-light decoration-2;
+    }
+    .dock-item {
+        @apply flex w-[3.9rem] flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] text-dim transition-[background-color,color,transform] duration-200 hover:-translate-y-1 hover:bg-ash-600 hover:text-ink sm:w-[4.5rem];
+    }
+
+    /* Project preview: full-bleed screenshot that drifts against the window tilt. */
+    .shot {
+        @apply relative block aspect-video w-full shrink-0 overflow-hidden bg-ash-900;
+    }
+    .shot > img {
+        @apply h-full w-full object-cover;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* web apps: the screen sits inset on its own colour, running off the bottom edge */
+    .shot-framed {
+        padding: 5% 6% 0;
+    }
+    .shot-framed > img {
+        @apply rounded-t-lg object-top;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Product view: one large picture, never cropped, with thumbnails under it. */
+    .slide {
+        @apply flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg bg-ash-900 p-2 sm:p-4;
+        max-height: 70vh;
+    }
+    .slide > img {
+        @apply max-h-full max-w-full rounded object-contain;
+    }
+    .thumb {
+        @apply block w-24 overflow-hidden rounded-md border-2 border-transparent opacity-60 transition-opacity hover:opacity-100 sm:w-32;
+    }
+    .thumb[aria-current="true"] {
+        @apply border-crimson-light opacity-100;
+    }
+    .thumb > img {
+        @apply aspect-video w-full object-cover object-top;
+    }
+}
+
+/* Mouse-tracked tilt. --tx / --ty run from -0.5 to 0.5 across the window (set in TerminalWindow). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .win-tilt {
+        --tx: 0;
+        --ty: 0;
+        transform: perspective(900px) rotateY(calc(var(--tx) * 11deg)) rotateX(calc(var(--ty) * -11deg));
+        transition:
+            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.45s;
+    }
+    .win-tilt:not([data-state]):hover {
+        transition-duration: 0.12s, 0.45s;
+        box-shadow:
+            0 0 0 1px #0b0c0d,
+            inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+            0 34px 60px -14px rgba(0, 0, 0, 0.8);
+    }
+    .win-tilt:not([data-state]):hover .shot > img {
+        transform: scale(1.12) translate(calc(var(--tx) * -9%), calc(var(--ty) * -9%));
+        transition-duration: 0.12s;
+    }
+    .win-tilt:not([data-state]):hover .shot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            circle at calc((var(--tx) + 0.5) * 100%) calc((var(--ty) + 0.5) * 100%),
+            rgba(255, 255, 255, 0.2),
+            transparent 55%
+        );
+    }
+    /* declared after .win-tilt so a minimized or fullscreen window is always flat */
+    .win-tilt[data-state] {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .boot-line {
+        animation: boot 0.25s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@keyframes boot {
+    from {
+        opacity: 0;
+        transform: translateX(-6px);
     }
 }
 
 .map-dark {
-    filter: invert(90%) hue-rotate(180deg) grayscale(0.4) contrast(0.9);
-}
-
-@keyframes fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.animate-fade-up {
-    animation: fade-up 0.7s ease-out both;
-}
-
-@keyframes pulse-glow {
-    0%, 100% {
-        box-shadow: 0 0 12px rgba(6, 182, 212, 0.45);
-    }
-    50% {
-        box-shadow: 0 0 24px rgba(6, 182, 212, 0.75);
-    }
-}
-
-.animate-pulse-glow {
-    animation: pulse-glow 2.6s ease-in-out infinite;
+    filter: invert(90%) hue-rotate(180deg) grayscale(0.7) contrast(0.9);
 }

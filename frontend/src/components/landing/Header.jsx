@@ -1,90 +1,111 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Boxes, FolderOpen, House, Info, Mail } from "lucide-react";
 import logo from "../../assets/logo.png";
+import { useWindows } from "./TerminalWindow";
 
-const NAV_LINKS = [
-  { label: "About", href: "#about", testId: "nav-link-about" },
-  { label: "Services", href: "#services", testId: "nav-link-services" },
-  { label: "Projects", href: "#projects", testId: "nav-link-projects" },
-  { label: "Contact", href: "#contact", testId: "nav-link-contact" },
+const APPS = [
+  { id: "home", label: "Home", icon: House },
+  { id: "projects", label: "Our work", icon: FolderOpen },
+  { id: "services", label: "Services", icon: Boxes },
+  { id: "about", label: "About us", icon: Info },
+  { id: "contact", label: "Contact", icon: Mail },
 ];
 
-export const Header = () => {
-  const [open, setOpen] = useState(false);
+// The header's text links; Home is the name itself and Contact is the button.
+const LINKS = APPS.slice(1, -1);
 
+// Which section is crossing the upper-middle of the screen.
+const useActiveSection = () => {
+  const [active, setActive] = useState("home");
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    APPS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+  return active;
+};
+
+export const Header = () => {
+  const { maxId, setWindow } = useWindows();
+  const active = useActiveSection();
   return (
     <header
       data-testid="site-header"
-      className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-xl"
+      inert={Boolean(maxId)}
+      className="sticky top-0 z-40 border-b border-black/60 bg-ash-900 shadow-[inset_0_3px_0_#c8102e]"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <a href="#top" data-testid="logo-link" className="flex items-center gap-3">
-          <img src={logo} alt="AI Biztech Nepal" className="h-9 w-9" />
-          <span className="font-heading text-lg font-medium tracking-tight text-slate-100">
-            AI Biztech <span className="text-cyan-400">Nepal</span>
+      <div className="shell-width flex h-[4.5rem] items-center justify-between gap-4">
+        <a
+          href="#home"
+          onClick={() => setWindow("home")}
+          data-testid="logo-link"
+          className="flex items-center gap-2 whitespace-nowrap font-heading text-[1.1rem] font-extrabold leading-none tracking-tight sm:gap-3 sm:text-[1.6rem]"
+        >
+          {/* light tile: the logo's navy strokes disappear on the dark header */}
+          <img src={logo} alt="" width="48" height="48" className="h-10 w-10 rounded-lg bg-white p-0.5 sm:h-12 sm:w-12" />
+          <span>
+            AI Biztech <span className="text-crimson-light">Nepal</span>
           </span>
         </a>
-
-        <nav data-testid="desktop-nav" className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
+        <nav aria-label="Main" data-testid="desktop-nav" className="ml-auto hidden items-center gap-1 md:flex">
+          {LINKS.map(({ id, label }) => (
             <a
-              key={link.href}
-              href={link.href}
-              data-testid={link.testId}
-              className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-cyan-400"
+              key={id}
+              href={`#${id}`}
+              onClick={() => setWindow(id)}
+              aria-current={active === id ? "true" : undefined}
+              data-testid={`header-link-${id}`}
+              className="header-link"
             >
-              {link.label}
+              {label}
             </a>
           ))}
         </nav>
-
-        <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            data-testid="header-contact-cta"
-            className="hidden rounded-sm bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 font-heading text-sm font-medium text-slate-950 transition-transform hover:-translate-y-0.5 md:inline-block"
-          >
-            Contact Us
-          </a>
-          <button
-            data-testid="mobile-menu-toggle"
-            onClick={() => setOpen(!open)}
-            className="rounded-sm border border-slate-800/80 p-2 text-slate-300 md:hidden"
-            aria-label="Toggle navigation menu"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <nav
-          data-testid="mobile-nav"
-          className="border-t border-slate-800/80 bg-slate-950/95 px-6 py-4 md:hidden"
+        <a
+          href="#contact"
+          onClick={() => setWindow("contact")}
+          data-testid="header-contact-cta"
+          className="btn-primary whitespace-nowrap px-4 py-2 text-sm sm:px-5 md:ml-4"
         >
-          <div className="flex flex-col gap-4">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                data-testid={`mobile-${link.testId}`}
-                onClick={() => setOpen(false)}
-                className="font-mono text-xs uppercase tracking-[0.2em] text-slate-300 transition-colors hover:text-cyan-400"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              data-testid="mobile-header-contact-cta"
-              onClick={() => setOpen(false)}
-              className="mt-2 rounded-sm bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-2.5 text-center font-heading text-sm font-medium text-slate-950"
-            >
-              Contact Us
-            </a>
-          </div>
-        </nav>
-      )}
+          Contact us
+        </a>
+      </div>
     </header>
+  );
+};
+
+export const Dock = () => {
+  const { states, maxId, setWindow } = useWindows();
+  return (
+    <nav
+      aria-label="Dock"
+      data-testid="dock"
+      inert={Boolean(maxId)}
+      className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-end gap-1 rounded-2xl border border-ash-500 bg-ash-900 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+    >
+      {APPS.map(({ id, label, icon: Icon }) => (
+        <a
+          key={id}
+          href={`#${id}`}
+          onClick={() => setWindow(id)}
+          data-testid={`nav-link-${id}`}
+          className="dock-item"
+        >
+          <Icon className="h-5 w-5" />
+          <span className="whitespace-nowrap">{label}</span>
+          {/* running dot goes hollow when that window is closed or minimized */}
+          <i
+            aria-hidden="true"
+            className={`h-1 w-1 rounded-full ${states[id] ? "border border-dim" : "bg-crimson-light"}`}
+          />
+        </a>
+      ))}
+    </nav>
   );
 };

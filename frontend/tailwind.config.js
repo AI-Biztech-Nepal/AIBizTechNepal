@@ -8,9 +8,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        body: ['IBM Plex Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+        heading: ['Ubuntu Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['Ubuntu Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['Ubuntu Sans Mono', 'ui-monospace', 'monospace']
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -18,6 +18,10 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
+        ash: { 900: '#17181a', 800: '#1e1f22', 700: '#292a2e', 600: '#37393e', 500: '#4b4e55' },
+        ink: '#ecebe7',
+        dim: '#b0aea8',
+        crimson: { DEFAULT: '#c8102e', light: '#ff7385' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
