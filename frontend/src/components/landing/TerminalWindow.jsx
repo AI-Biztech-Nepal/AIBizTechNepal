@@ -40,17 +40,20 @@ export const WindowProvider = ({ children }) => {
   return <WindowContext.Provider value={{ states, maxId, setWindow, openWindow }}>{children}</WindowContext.Provider>;
 };
 
-const tiltMove = (e) => {
-  if (e.pointerType !== "mouse") return;
-  const el = e.currentTarget;
-  const box = el.getBoundingClientRect();
-  el.style.setProperty("--tx", ((e.clientX - box.left) / box.width - 0.5).toFixed(3));
-  el.style.setProperty("--ty", ((e.clientY - box.top) / box.height - 0.5).toFixed(3));
-};
-
 const tiltReset = (e) => {
   e.currentTarget.style.removeProperty("--tx");
   e.currentTarget.style.removeProperty("--ty");
+};
+
+const tiltMove = (e) => {
+  if (e.pointerType !== "mouse") return;
+  const el = e.currentTarget;
+  // Measured on the parent, which never tilts, so the zones don't move with the window.
+  const box = el.parentElement.getBoundingClientRect();
+  // Stay flat near the title bar, or the buttons slide out from under the cursor.
+  if (e.clientY - box.top < 64) return tiltReset(e);
+  el.style.setProperty("--tx", ((e.clientX - box.left) / box.width - 0.5).toFixed(3));
+  el.style.setProperty("--ty", ((e.clientY - box.top) / box.height - 0.5).toFixed(3));
 };
 
 const Light = ({ color, label, onClick, children, testId }) => (
@@ -75,8 +78,6 @@ export const TerminalWindow = ({ id, title, tilt = false, className, bodyClassNa
   useEffect(() => {
     if (isMax && !winRef.current.contains(document.activeElement)) winRef.current.focus({ preventScroll: true });
   }, [isMax]);
-
-  const toggle = (target) => setWindow(id, state === target ? undefined : target);
 
   return (
     <div
@@ -113,16 +114,17 @@ export const TerminalWindow = ({ id, title, tilt = false, className, bodyClassNa
         onPointerLeave={tilt ? tiltReset : undefined}
         className={cn("win", tilt && "win-tilt")}
       >
-        <div className="win-bar" onDoubleClick={(e) => !e.target.closest("button") && toggle("max")}>
+        {/* A minimized window is a small tile: clicking anywhere on it opens it again. Keyboard users have the yellow button. */}
+        <div className="win-bar" onClick={(e) => state === "min" && !e.target.closest("button") && setWindow(id)}>
           <div className="flex items-center">
             <Light color="#ff5f57" label={`Close ${title}`} testId={`${id}-close`} onClick={() => setWindow(id, "closed")}>
               <X />
             </Light>
             <Light
               color="#febc2e"
-              label={state === "min" ? `Restore ${title}` : `Minimize ${title}`}
+              label={state ? `Restore ${title}` : `Minimize ${title}`}
               testId={`${id}-minimize`}
-              onClick={() => toggle("min")}
+              onClick={() => setWindow(id, state ? undefined : "min")}
             >
               <Minus />
             </Light>
@@ -130,12 +132,15 @@ export const TerminalWindow = ({ id, title, tilt = false, className, bodyClassNa
               color="#28c840"
               label={isMax ? `Exit fullscreen ${title}` : `Maximize ${title}`}
               testId={`${id}-maximize`}
-              onClick={() => toggle("max")}
+              onClick={() => setWindow(id, isMax ? undefined : "max")}
             >
               {isMax ? <Minimize2 /> : <Maximize2 />}
             </Light>
           </div>
-          <span className="truncate text-center font-mono text-[13px] text-dim">{title}</span>
+          <span className="truncate text-center font-mono text-[13px] text-dim">
+            {title}
+            {state === "min" && <span className="text-ink"> · click to open</span>}
+          </span>
         </div>
         <div hidden={state === "min"} className={cn("win-body", bodyClassName)}>
           {children}

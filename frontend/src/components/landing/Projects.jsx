@@ -1,27 +1,42 @@
 import { Images } from "lucide-react";
 import { ProductDetails, ProjectAction } from "./ProductDetails";
+import { DETAILS, screensFor } from "./productCopy";
 import { PROJECTS } from "./projectData";
+import { PlayButton, useSlideshow } from "./Slideshow";
 import { TerminalWindow, useWindows } from "./TerminalWindow";
 
 const ProjectCard = ({ project, onOpen }) => {
   const id = `project-${project.slug}`;
+  // Without its own cover among the screens, the other pictures are too wide for the card, so it stays still.
+  const screens = DETAILS[project.slug].ownCover === false ? [{ src: project.image }] : screensFor(project);
+  const { ref, index, playing, setPlaying } = useSlideshow(screens.map((screen) => screen.src));
   return (
     <>
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`See screens and features of ${project.title}`}
-        data-testid={`${id}-preview`}
-        className={project.frame ? "shot shot-framed" : "shot"}
-        style={{ backgroundColor: project.frame }}
-      >
-        <img src={project.image} alt={`${project.title} screenshot`} width="1280" height="720" loading="lazy" />
-        {project.note && (
-          <span className="absolute bottom-2 right-2 z-10 rounded-md bg-ash-900/95 px-2 py-1 text-xs font-medium text-ink">
-            {project.note}
-          </span>
+      <div ref={ref} className="relative shrink-0">
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`See screens and features of ${project.title}`}
+          data-testid={`${id}-preview`}
+          className={project.frame ? "shot shot-framed" : "shot"}
+          style={{ backgroundColor: project.frame }}
+        >
+          <img key={index} src={screens[index].src} alt={`${project.title} screenshot`} width="1280" height="720" loading="lazy" />
+          {project.note && (
+            <span className="absolute bottom-2 right-2 z-10 rounded-md bg-ash-900/95 px-2 py-1 text-xs font-medium text-ink">
+              {project.note}
+            </span>
+          )}
+        </button>
+        {screens.length > 1 && (
+          <PlayButton
+            playing={playing}
+            setPlaying={setPlaying}
+            label={`pictures of ${project.title}`}
+            className="absolute bottom-2 left-2 z-10"
+          />
         )}
-      </button>
+      </div>
       <div className="flex flex-1 flex-col px-5 py-5 sm:px-6">
         <h3 className="sr-only">{project.title}</h3>
         <p className="max-w-[65ch] text-lg">{project.desc}</p>

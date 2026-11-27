@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { DETAILS, screensFor } from "./productCopy";
+import { PlayButton, useSlideshow } from "./Slideshow";
 import { useWindows } from "./TerminalWindow";
 
 // Websites link out; web apps have no public link, so they ask for a demo.
@@ -32,9 +32,13 @@ export const ProjectAction = ({ project, className }) => {
 export const ProductDetails = ({ project }) => {
   const { headline, pitch, features } = DETAILS[project.slug];
   const screens = screensFor(project);
-  const [index, setIndex] = useState(0);
+  const { ref, index, setIndex, playing, setPlaying } = useSlideshow(screens.map((item) => item.src));
   const screen = screens[index];
-  const step = (by) => setIndex((index + by + screens.length) % screens.length);
+  // Choosing a picture by hand stops the auto-play, so it stays put.
+  const show = (i) => {
+    setPlaying(false);
+    setIndex((i + screens.length) % screens.length);
+  };
 
   return (
     <div data-testid={`project-${project.slug}-details`} className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8">
@@ -42,23 +46,24 @@ export const ProductDetails = ({ project }) => {
       <p className="mt-3 max-w-[68ch] text-lg">{pitch}</p>
       <ProjectAction project={project} className="btn-primary mt-5" />
 
-      <figure className="mt-8">
+      <figure ref={ref} className="mt-8">
         <div className="slide" style={{ backgroundColor: project.frame }}>
-          <img src={screen.src} alt={`${project.title}: ${screen.caption}`} data-testid="slide-image" />
+          <img key={index} src={screen.src} alt={`${project.title}: ${screen.caption}`} data-testid="slide-image" />
         </div>
         <figcaption className="mt-3 flex items-center gap-3">
-          <button type="button" onClick={() => step(-1)} aria-label="Previous picture" className="btn-ghost p-2">
+          <button type="button" onClick={() => show(index - 1)} aria-label="Previous picture" className="btn-ghost p-2">
             <ChevronLeft className="h-5 w-5" />
           </button>
-          <p aria-live="polite" className="flex-1 text-center">
+          <p aria-live={playing ? "off" : "polite"} className="flex-1 text-center">
             {screen.caption}
             <span className="ml-2 whitespace-nowrap text-sm text-dim">
               {index + 1} of {screens.length}
             </span>
           </p>
-          <button type="button" onClick={() => step(1)} aria-label="Next picture" data-testid="slide-next" className="btn-ghost p-2">
+          <button type="button" onClick={() => show(index + 1)} aria-label="Next picture" data-testid="slide-next" className="btn-ghost p-2">
             <ChevronRight className="h-5 w-5" />
           </button>
+          <PlayButton playing={playing} setPlaying={setPlaying} label="slideshow" />
         </figcaption>
         {project.note && <p className="mt-2 text-center text-sm text-dim">{project.note}</p>}
       </figure>
@@ -68,7 +73,7 @@ export const ProductDetails = ({ project }) => {
           <li key={item.caption}>
             <button
               type="button"
-              onClick={() => setIndex(i)}
+              onClick={() => show(i)}
               aria-label={item.caption}
               aria-current={i === index}
               data-testid={`thumb-${i}`}
