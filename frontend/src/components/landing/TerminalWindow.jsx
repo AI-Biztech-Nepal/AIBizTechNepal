@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2, Minus, RotateCcw, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { usePinch } from "./pinch";
 
 const WindowContext = createContext(null);
 export const useWindows = () => useContext(WindowContext);
@@ -8,6 +9,7 @@ export const useWindows = () => useContext(WindowContext);
 export const WindowProvider = ({ children }) => {
   const [states, setStates] = useState({}); // id -> "closed" | "min" | "max"; absent = normal
   const maxId = Object.keys(states).find((id) => states[id] === "max");
+  usePinch();
 
   // Setting any window also drops whichever one was maximized, so only one can be.
   const setWindow = useCallback((id, state) => {
