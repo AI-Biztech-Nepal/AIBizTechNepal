@@ -6,6 +6,7 @@ import { Services } from "@/components/landing/Services";
 import { Projects } from "@/components/landing/Projects";
 import { Contact } from "@/components/landing/Contact";
 import { Footer } from "@/components/landing/Footer";
+import { PromoBanner } from "@/components/landing/PromoBanner";
 import { WindowProvider } from "@/components/landing/TerminalWindow";
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
       </main>
       <Footer />
       <Dock />
+      <PromoBanner />
       <Toaster theme="dark" position="top-right" offset={64} />
     </WindowProvider>
   );

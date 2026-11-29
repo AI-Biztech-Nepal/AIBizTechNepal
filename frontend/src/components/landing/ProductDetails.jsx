@@ -85,7 +85,7 @@ export const ProductDetails = ({ project }) => {
         ))}
       </ul>
 
-      <h4 className="mt-12 font-heading text-2xl font-bold">What you get</h4>
+      <h4 className="mt-12 font-heading text-2xl font-bold">{project.inProgress ? "What we are building" : "What you get"}</h4>
       <div className="mt-5 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((group) => (
           <div key={group.title}>

@@ -6,6 +6,8 @@ import ace from "../../assets/projects/ace-money-exchange.jpg";
 import gokarna from "../../assets/projects/gokarna-hillside.jpg";
 import ev from "../../assets/projects/ev-service-manager.jpg";
 import finance from "../../assets/projects/finance-nepal.jpg";
+import portal from "../../assets/projects/aibiztech-portal.jpg";
+import hanuman from "../../assets/projects/hanuman-ai.jpg";
 
 // Only repos the team picked from github.com/AI-Biztech-Nepal. `url` is for public websites only;
 // web apps get none, so their card asks visitors to request a demo.
@@ -80,5 +82,25 @@ export const PROJECTS = [
     image: finance,
     frame: "#b91c1c",
     note: "Sample data",
+  },
+  {
+    slug: "aibiztech-portal",
+    title: "AIBIZTECH Portal",
+    desc: "One sign-in for your business: attendance, finance and stock together in a single portal.",
+    tags: ["Business portal", "One sign-in"],
+    image: portal,
+    frame: "#1d5fcc",
+    inProgress: true,
+    note: "In progress",
+  },
+  {
+    slug: "hanuman-ai",
+    title: "Hanuman AI",
+    desc: "An AI phone agent for Nepali businesses, built to talk with callers in Nepali or English and save their details as leads.",
+    tags: ["AI call agent", "Nepali and English"],
+    image: hanuman,
+    frame: "#be185d",
+    inProgress: true,
+    note: "In progress",
   },
 ];

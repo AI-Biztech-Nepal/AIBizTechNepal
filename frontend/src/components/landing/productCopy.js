@@ -175,6 +175,27 @@ export const DETAILS = {
       { title: "Reports", points: ["Sales, purchase and expense reports", "Receivable and payable", "Balance sheet and profit and loss", "Print or export to Excel"] },
     ],
   },
+  "aibiztech-portal": {
+    headline: "Your whole business behind one sign-in",
+    pitch:
+      "The AIBIZTECH Portal brings staff attendance, money in and out, and stock into one place. It is in progress, and you can try it free for 7 days.",
+    screens: ["Sign in to your workspace", "Start a 7-day free trial"],
+    features: [
+      { title: "One account", points: ["Attendance, finance and stock with one sign-in", "Invite your team"] },
+      { title: "At a glance", points: ["A business dashboard from your finance records"] },
+      { title: "Getting started", points: ["7-day free trial", "No payment needed to start"] },
+    ],
+  },
+  "hanuman-ai": {
+    headline: "An AI agent for your business calls",
+    pitch:
+      "Hanuman AI is our phone agent for Nepali businesses, now in progress. It is designed to talk with callers in Nepali or English and keep a record of every lead.",
+    screens: ["Sign-in for business customers"],
+    features: [
+      { title: "On the call", points: ["Nepali or English conversations", "Collects the details you ask for", "Says it is an AI when asked"] },
+      { title: "For your business", points: ["See your leads", "Edit what the agent knows and asks", "Try your agent in a test chat"] },
+    ],
+  },
 };
 
 const files = require.context("../../assets/projects/gallery", false, /\.jpg$/);
