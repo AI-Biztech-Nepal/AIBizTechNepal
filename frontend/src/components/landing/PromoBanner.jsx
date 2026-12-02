@@ -62,7 +62,7 @@ export const PromoBanner = () => {
           </DialogDescription>
         </div>
 
-        <div role="group" aria-label="Billing period" className="flex gap-1 justify-self-center rounded-full border border-ash-500 bg-black/25 p-1">
+        <div role="group" aria-label="Billing period" className="flex gap-1 justify-self-center rounded-full border border-ash-500 bg-shade/25 p-1">
           {CYCLES.map(([key, label]) => (
             <button
               key={key}
@@ -84,7 +84,7 @@ export const PromoBanner = () => {
               <li
                 key={plan.key}
                 className={cn(
-                  "flex flex-col gap-4 rounded-xl border bg-black/25 p-5",
+                  "flex flex-col gap-4 rounded-xl border bg-shade/25 p-5",
                   plan.recommended ? "border-crimson-light" : "border-ash-600",
                 )}
               >

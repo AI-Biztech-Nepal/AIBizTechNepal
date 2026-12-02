@@ -3,15 +3,70 @@
 @tailwind utilities;
 
 @layer base {
+    /* Light is the default. `.dark` (set on <html> by the theme toggle) overrides it below. */
     :root {
+        --background: 40 12% 90%;
+        --foreground: 225 8% 12%;
+        --card: 0 0% 100%;
+        --card-foreground: 225 8% 12%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 225 8% 12%;
+        --primary: 350 85% 42%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 40 10% 87%;
+        --secondary-foreground: 225 8% 12%;
+        --muted: 40 10% 87%;
+        --muted-foreground: 40 4% 36%;
+        --accent: 40 10% 87%;
+        --accent-foreground: 225 8% 12%;
+        --destructive: 0 72% 45%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 40 8% 80%;
+        --input: 40 8% 80%;
+        --ring: 350 85% 42%;
+        --chart-1: 220 70% 50%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 30 80% 55%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 340 75% 55%;
+        --radius: 0.5rem;
+
+        /* surfaces, lightest to darkest in dark mode; the ladder flips in light mode */
+        --ash-900: 255 255 255;
+        --ash-800: 250 249 247;
+        --ash-700: 238 236 232;
+        --ash-600: 224 221 215;
+        --ash-500: 198 194 186;
+        --ink: 28 29 32;
+        --dim: 92 90 85;
+        --crimson-light: 200 16 46;
+        --shade: 165 158 150;
+
+        /* window chrome */
+        --win-edge: rgba(0, 0, 0, 0.14);
+        --win-hi: rgba(255, 255, 255, 0.8);
+        --win-hi-hover: rgba(255, 255, 255, 1);
+        --win-shadow: rgba(40, 35, 30, 0.22);
+        --win-shadow-hover: rgba(40, 35, 30, 0.32);
+        --bar-top: #fdfcfb;
+        --bar-bottom: #ebe8e3;
+        --bar-top-hover: #ffffff;
+        --bar-bottom-hover: #f2efea;
+        --bar-edge: rgba(0, 0, 0, 0.12);
+        --scrim: rgba(30, 28, 25, 0.5);
+        --dock-shadow: rgba(40, 35, 30, 0.25);
+
+        color-scheme: light;
+        scrollbar-color: #c6c2ba #e6e4df;
+    }
+
+    .dark {
         --background: 225 6% 15%;
         --foreground: 48 12% 92%;
         --card: 225 6% 13%;
         --card-foreground: 48 12% 92%;
         --popover: 225 6% 13%;
         --popover-foreground: 48 12% 92%;
-        --primary: 350 85% 42%;
-        --primary-foreground: 0 0% 100%;
         --secondary: 222 6% 23%;
         --secondary-foreground: 48 12% 92%;
         --muted: 222 6% 23%;
@@ -19,16 +74,33 @@
         --accent: 222 6% 23%;
         --accent-foreground: 48 12% 92%;
         --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
         --border: 222 6% 26%;
         --input: 222 6% 26%;
         --ring: 351 100% 73%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-        --radius: 0.5rem;
+
+        --ash-900: 23 24 26;
+        --ash-800: 30 31 34;
+        --ash-700: 41 42 46;
+        --ash-600: 55 57 62;
+        --ash-500: 75 78 85;
+        --ink: 236 235 231;
+        --dim: 176 174 168;
+        --crimson-light: 255 115 133;
+        --shade: 0 0 0;
+
+        --win-edge: #0b0c0d;
+        --win-hi: rgba(255, 255, 255, 0.09);
+        --win-hi-hover: rgba(255, 255, 255, 0.16);
+        --win-shadow: rgba(0, 0, 0, 0.65);
+        --win-shadow-hover: rgba(0, 0, 0, 0.8);
+        --bar-top: #3a3c41;
+        --bar-bottom: #2d2f33;
+        --bar-top-hover: #484b52;
+        --bar-bottom-hover: #393c42;
+        --bar-edge: #0b0c0d;
+        --scrim: rgba(10, 10, 11, 0.82);
+        --dock-shadow: rgba(0, 0, 0, 0.55);
+
         color-scheme: dark;
         scrollbar-color: #4b4e55 #17181a;
     }
@@ -45,14 +117,21 @@
         @apply bg-background font-body text-ink antialiased;
     }
 
-    /* Wallpaper: charcoal ash. Three fixed layers, all generated, no image requests:
-       fine grain, mottled ash drifts, and a faint Himalayan ridge line. */
+    /* Wallpaper: warm paper in light mode, charcoal ash in dark. Three fixed layers, all generated,
+       no image requests: fine grain, mottled drifts, and a faint Himalayan ridge line. */
     body::before {
         content: "";
         position: fixed;
         inset: 0;
         z-index: -1;
         pointer-events: none;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.12'/%3E%3C/svg%3E"),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.07' d='M0 320V210l110-62 70 34 130-118 62 52 48-30 120 104 96-48 84 40 150-150 74 66 40-22 126 112 108-58 90 42 132-86v234z'/%3E%3C/svg%3E") bottom / 100% 46vh no-repeat,
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.1 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)' opacity='.6'/%3E%3C/svg%3E");
+    }
+
+    .dark body::before {
         background:
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.34'/%3E%3C/svg%3E"),
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23000' fill-opacity='.2' d='M0 320V210l110-62 70 34 130-118 62 52 48-30 120 104 96-48 84 40 150-150 74 66 40-22 126 112 108-58 90 42 132-86v234z'/%3E%3C/svg%3E") bottom / 100% 46vh no-repeat,
@@ -65,7 +144,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid #ff7385;
+        outline: 2px solid rgb(var(--crimson-light));
         outline-offset: 2px;
     }
 }
@@ -84,9 +163,9 @@
     .win {
         @apply relative overflow-hidden rounded-xl bg-ash-800;
         box-shadow:
-            0 0 0 1px #0b0c0d,
-            inset 0 0 0 1px rgba(255, 255, 255, 0.09),
-            0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            0 0 0 1px var(--win-edge),
+            inset 0 0 0 1px var(--win-hi),
+            0 18px 40px -12px var(--win-shadow);
     }
     /* A resting window fills its grid cell, so neighbours always match. Minimized and fullscreen opt out. */
     .win:not([data-state]) {
@@ -111,7 +190,7 @@
         z-index: 50;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 0 0 100vmax rgba(10, 10, 11, 0.82);
+        box-shadow: 0 0 0 100vmax var(--scrim);
     }
     .win[data-state="max"] > .win-body {
         min-height: 0;
@@ -127,8 +206,8 @@
         height: 2.5rem;
         padding: 0 0.5rem;
         user-select: none;
-        border-bottom: 1px solid #0b0c0d;
-        background: linear-gradient(#3a3c41, #2d2f33);
+        border-bottom: 1px solid var(--bar-edge);
+        background: linear-gradient(var(--bar-top), var(--bar-bottom));
     }
     /* mirrors the traffic lights' width so the title sits dead centre */
     .win-bar::after {
@@ -141,7 +220,7 @@
         border-bottom: 0;
     }
     .win[data-state="min"] > .win-bar:hover {
-        background: linear-gradient(#484b52, #393c42);
+        background: linear-gradient(var(--bar-top-hover), var(--bar-bottom-hover));
     }
 
     .light {
@@ -163,7 +242,7 @@
     }
 
     .chip {
-        @apply rounded-md border border-ash-500 bg-black/20 px-2.5 py-1 text-sm text-dim;
+        @apply rounded-md border border-ash-500 bg-shade/20 px-2.5 py-1 text-sm text-dim;
     }
     .link {
         @apply inline-flex items-center gap-1.5 font-medium text-crimson-light underline-offset-4 hover:underline;
@@ -236,9 +315,9 @@
     .win-tilt:not([data-state]):hover {
         transition-duration: 0.12s, 0.45s;
         box-shadow:
-            0 0 0 1px #0b0c0d,
-            inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-            0 34px 60px -14px rgba(0, 0, 0, 0.8);
+            0 0 0 1px var(--win-edge),
+            inset 0 0 0 1px var(--win-hi-hover),
+            0 34px 60px -14px var(--win-shadow-hover);
     }
     .win-tilt:not([data-state]):hover .shot > img {
         transform: scale(1.12) translate(calc(var(--tx) * -9%), calc(var(--ty) * -9%));
@@ -290,6 +369,7 @@
     }
 }
 
-.map-dark {
+/* the embedded map is light-only, so it's inverted to match the dark theme */
+.dark .map-dark {
     filter: invert(90%) hue-rotate(180deg) grayscale(0.7) contrast(0.9);
 }

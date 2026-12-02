@@ -32,7 +32,7 @@ export const Services = () => {
           <h2 className="section-title">What we build for you</h2>
         </div>
         <Tabs defaultValue={SERVICES[0].id} orientation="vertical" className="mt-8 grid border-t border-ash-600 md:grid-cols-[minmax(0,18rem)_1fr]">
-          <TabsList className="flex h-auto flex-col items-stretch justify-start gap-1 rounded-none border-b border-ash-600 bg-black/25 p-3 md:border-b-0 md:border-r">
+          <TabsList className="flex h-auto flex-col items-stretch justify-start gap-1 rounded-none border-b border-ash-600 bg-shade/25 p-3 md:border-b-0 md:border-r">
             {SERVICES.map((service) => (
               <TabsTrigger
                 key={service.id}

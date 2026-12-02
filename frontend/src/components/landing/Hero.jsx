@@ -25,7 +25,7 @@ const Assistant = () => {
   };
 
   return (
-    <div className="flex min-h-0 flex-col bg-black/30">
+    <div className="flex min-h-0 flex-col bg-shade/30">
       <div
         ref={logRef}
         role="log"

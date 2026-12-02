@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Boxes, FolderOpen, House, Info, Mail } from "lucide-react";
+import { Boxes, FolderOpen, House, Info, Mail, Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 import logo from "../../assets/logo.png";
 import { useWindows } from "./TerminalWindow";
 
@@ -31,6 +32,23 @@ const useActiveSection = () => {
   return active;
 };
 
+const ThemeToggle = () => {
+  const { resolvedTheme, setTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      title={dark ? "Switch to light theme" : "Switch to dark theme"}
+      data-testid="theme-toggle"
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-dim transition-colors hover:bg-ash-700 hover:text-ink"
+    >
+      {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+    </button>
+  );
+};
+
 export const Header = () => {
   const { maxId, setWindow } = useWindows();
   const active = useActiveSection();
@@ -38,7 +56,7 @@ export const Header = () => {
     <header
       data-testid="site-header"
       inert={Boolean(maxId)}
-      className="sticky top-0 z-40 border-b border-black/60 bg-ash-900 shadow-[inset_0_3px_0_#c8102e]"
+      className="sticky top-0 z-40 border-b border-shade/60 bg-ash-900 shadow-[inset_0_3px_0_#c8102e]"
     >
       <div className="shell-width flex h-[4.5rem] items-center justify-between gap-4">
         <a
@@ -67,14 +85,17 @@ export const Header = () => {
             </a>
           ))}
         </nav>
-        <a
-          href="#contact"
-          onClick={() => setWindow("contact")}
-          data-testid="header-contact-cta"
-          className="btn-primary whitespace-nowrap px-4 py-2 text-sm sm:px-5 md:ml-4"
-        >
-          Contact us
-        </a>
+        <div className="flex items-center gap-2 md:ml-2">
+          <ThemeToggle />
+          <a
+            href="#contact"
+            onClick={() => setWindow("contact")}
+            data-testid="header-contact-cta"
+            className="btn-primary whitespace-nowrap px-4 py-2 text-sm sm:px-5"
+          >
+            Contact us
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -87,7 +108,7 @@ export const Dock = () => {
       aria-label="Dock"
       data-testid="dock"
       inert={Boolean(maxId)}
-      className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-end gap-1 rounded-2xl border border-ash-500 bg-ash-900 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+      className="fixed bottom-3 left-1/2 z-40 flex -translate-x-1/2 items-end gap-1 rounded-2xl border border-ash-500 bg-ash-900 p-1.5 shadow-[0_12px_32px_var(--dock-shadow)]"
     >
       {APPS.map(({ id, label, icon: Icon }) => (
         <a

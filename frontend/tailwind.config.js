@@ -18,10 +18,18 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       colors: {
-        ash: { 900: '#17181a', 800: '#1e1f22', 700: '#292a2e', 600: '#37393e', 500: '#4b4e55' },
-        ink: '#ecebe7',
-        dim: '#b0aea8',
-        crimson: { DEFAULT: '#c8102e', light: '#ff7385' },
+        // Theme-aware palette: the channel values live in index.css (light in :root, dark in .dark).
+        ash: {
+          900: 'rgb(var(--ash-900) / <alpha-value>)',
+          800: 'rgb(var(--ash-800) / <alpha-value>)',
+          700: 'rgb(var(--ash-700) / <alpha-value>)',
+          600: 'rgb(var(--ash-600) / <alpha-value>)',
+          500: 'rgb(var(--ash-500) / <alpha-value>)'
+        },
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        dim: 'rgb(var(--dim) / <alpha-value>)',
+        shade: 'rgb(var(--shade) / <alpha-value>)',
+        crimson: { DEFAULT: '#c8102e', light: 'rgb(var(--crimson-light) / <alpha-value>)' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

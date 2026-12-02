@@ -1,4 +1,5 @@
 import { Toaster } from "sonner";
+import { useTheme } from "next-themes";
 import { Dock, Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { About } from "@/components/landing/About";
@@ -10,6 +11,7 @@ import { PromoBanner } from "@/components/landing/PromoBanner";
 import { WindowProvider } from "@/components/landing/TerminalWindow";
 
 function App() {
+  const { resolvedTheme } = useTheme();
   return (
     <WindowProvider>
       <Header />
@@ -23,7 +25,7 @@ function App() {
       <Footer />
       <Dock />
       <PromoBanner />
-      <Toaster theme="dark" position="top-right" offset={64} />
+      <Toaster theme={resolvedTheme} position="top-right" offset={64} />
     </WindowProvider>
   );
 }
