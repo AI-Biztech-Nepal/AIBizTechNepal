@@ -65,8 +65,8 @@ export const Header = () => {
           data-testid="logo-link"
           className="flex items-center gap-2 whitespace-nowrap font-heading text-[1.1rem] font-extrabold leading-none tracking-tight sm:gap-3 sm:text-[1.6rem]"
         >
-          {/* light tile: the logo's navy strokes disappear on the dark header */}
-          <img src={logo} alt="" width="48" height="48" className="h-10 w-10 rounded-lg bg-white p-0.5 sm:h-12 sm:w-12" />
+          {/* The logo is glowing blue and silver on pure black, so it sits on a black tile that works on the light and dark header alike. */}
+          <img src={logo} alt="" width="48" height="48" className="h-10 w-10 rounded-lg bg-black sm:h-12 sm:w-12" />
           <span>
             AI Biztech <span className="text-crimson-light">Nepal</span>
           </span>
